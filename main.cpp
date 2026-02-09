@@ -8,7 +8,7 @@
 
 /// @brief Import images
 int main(){
-    std::string path = "test.jpg";
+    std::string path = "/home/aa/Desktop/workspace/App-filtres-photo/test.jpg";
     cv::Mat image = cv::imread(path);
     imshow("Image",image);
     cv::waitKey(0);

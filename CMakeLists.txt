@@ -1,21 +1,27 @@
 cmake_minimum_required(VERSION 3.16)
-project(YourProjectName VERSION 1.0.0)
+project(OpenCVProject)
 
-# Set C++ standard
 set(CMAKE_CXX_STANDARD 17)
-set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
-# Find OpenCV package
-find_package(OpenCV REQUIRED)
+# Set OpenCV path 
+set(OpenCV_DIR "/usr/lib/cmake/opencv4")
+find_package(OpenCV REQUIRED 
+    COMPONENTS
+        core
+        imgproc
+        highgui
+        imgcodecs
+        videoio
 
-# Include OpenCV directories
-include_directories(${OpenCV_INCLUDE_DIRS})
+)
 
-# Create executable
+message(STATUS "OpenCV libraries: ${OpenCV_LIBS}")
+message(STATUS "OpenCV include dirs: ${OpenCV_INCLUDE_DIRS}")
+
 add_executable(${PROJECT_NAME} main.cpp)
 
-# Link OpenCV libraries
-target_link_libraries(${PROJECT_NAME} ${OpenCV_LIBS})
-
-# Optional: Enable debugging
-set(CMAKE_BUILD_TYPE Debug)
+# Link only needed components 
+target_link_libraries(${PROJECT_NAME} 
+    ${OpenCV_LIBS}
+    -Wl,--as-needed  # Link only what's actually used
+)
